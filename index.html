@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almeida & Duarte Advogados — Excelência Jurídica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14100E;
+  --bg2:#1D1712;
+  --panel:#241C16;
+  --burgundy:#8C1D26;
+  --burgundy-l:#A8323B;
+  --brass:#C9B37E;
+  --paper:#EFEAE2;
+  --muted:#A79A8C;
+  --line:rgba(239,234,226,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--paper);font-family:'Inter',sans-serif;overflow-x:hidden;}
+h1,h2,h3,.display{font-family:'Libre Baskerville',serif;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:26px 0;transition:.4s;}
+header.scrolled{background:rgba(20,16,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+nav{display:flex;justify-content:space-between;align-items:center;}
+.logo{font-family:'Libre Baskerville',serif;font-size:21px;letter-spacing:.5px;}
+.logo b{color:var(--brass);}
+.navlinks{display:flex;gap:32px;font-size:13.5px;letter-spacing:.4px;}
+.navcta{border:1px solid var(--brass);color:var(--brass);padding:10px 22px;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.burger span{width:24px;height:1px;background:var(--paper);}
+
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;padding-top:100px;}
+.hero-bgimg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,14,.55),rgba(20,16,14,.92)),url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1800&q=80') center/cover;}
+.hero-content{position:relative;z-index:1;max-width:760px;}
+.eyebrow{font-size:12.5px;letter-spacing:4px;text-transform:uppercase;color:var(--brass);margin-bottom:26px;display:flex;align-items:center;gap:14px;}
+.eyebrow::before{content:'';width:40px;height:1px;background:var(--brass);}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.2;}
+.hero h1 i{color:var(--brass);font-style:italic;}
+.hero p{margin-top:26px;color:var(--muted);font-size:16.5px;line-height:1.8;max-width:520px;}
+.hero-actions{display:flex;gap:20px;margin-top:40px;}
+.btn-primary{background:var(--burgundy);color:var(--paper);padding:17px 36px;font-size:13.5px;letter-spacing:.5px;text-transform:uppercase;transition:.3s;}
+.btn-primary:hover{background:var(--burgundy-l);}
+.btn-ghost{font-size:14px;border-bottom:1px solid var(--brass);color:var(--brass);padding-bottom:4px;}
+
+section{padding:120px 0;}
+.section-head{margin-bottom:60px;max-width:640px;}
+.section-head .eyebrow{margin-bottom:16px;}
+.section-head h2{font-size:clamp(28px,3.8vw,44px);}
+.section-head p{color:var(--muted);margin-top:16px;line-height:1.75;font-size:15px;}
+
+/* areas grid */
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.area-item{background:var(--bg);padding:44px 36px;transition:.35s;position:relative;}
+.area-item:hover{background:var(--panel);}
+.area-item .rn{font-family:'Libre Baskerville',serif;font-size:14px;color:var(--brass);margin-bottom:20px;}
+.area-item h3{font-size:21px;margin-bottom:12px;}
+.area-item p{font-size:14px;color:var(--muted);line-height:1.7;}
+.areas-banner{width:100%;height:320px;object-fit:cover;margin-top:56px;filter:grayscale(.25);}
+
+/* about split with image */
+.about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.about-grid img{width:100%;height:500px;object-fit:cover;filter:grayscale(.2);}
+.about-text p{color:var(--muted);line-height:1.85;font-size:15px;margin-bottom:18px;}
+.num-row{display:flex;gap:40px;margin-top:36px;}
+.num-row .n{font-family:'Libre Baskerville',serif;font-size:34px;color:var(--brass);}
+.num-row .l{font-size:12px;color:var(--muted);margin-top:6px;}
+
+/* partners carousel */
+.team-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.team-track::-webkit-scrollbar{display:none;}
+.partner-card{min-width:280px;scroll-snap-align:start;}
+.partner-card img{width:100%;height:340px;object-fit:cover;filter:grayscale(.3);}
+.partner-card h3{margin-top:20px;font-size:19px;}
+.partner-card .role{color:var(--brass);font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;margin-top:6px;}
+.carousel-nav{display:flex;gap:12px;margin-top:34px;}
+.carousel-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--brass);background:transparent;color:var(--brass);cursor:pointer;font-size:18px;transition:.3s;}
+.carousel-nav button:hover{background:var(--brass);color:var(--bg);}
+
+/* case results ticker */
+.results{background:linear-gradient(0deg,rgba(140,29,38,.88),rgba(140,29,38,.88)),url('https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=1600&q=60') center/cover;overflow:hidden;padding:34px 0;}
+.ticker{display:flex;gap:60px;white-space:nowrap;animation:tickerMove 26s linear infinite;font-family:'Libre Baskerville',serif;font-size:19px;}
+.ticker span{opacity:.9;}
+@keyframes tickerMove{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* testimonials */
+.testi{text-align:center;position:relative;background:
+    linear-gradient(160deg,rgba(20,16,14,.95),rgba(29,23,18,.9)),
+    url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1800&q=60') center/cover fixed;}
+.t-wrap{max-width:720px;margin:0 auto;}
+.t-slide{display:none;}
+.t-slide.active{display:block;animation:fadeIn .6s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.t-slide p{font-family:'Libre Baskerville',serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);line-height:1.55;}
+.t-slide .who{margin-top:22px;color:var(--brass);font-size:13px;letter-spacing:1px;text-transform:uppercase;}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:34px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer;}
+.dot.active{background:var(--brass);width:22px;border-radius:4px;transition:.3s;}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.contact-info h2{font-size:clamp(28px,3.8vw,44px);margin-bottom:22px;}
+.contact-info p{color:var(--muted);line-height:1.8;max-width:420px;margin-bottom:32px;}
+.info-row{display:flex;gap:16px;margin-bottom:18px;font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:14px;}
+.info-row b{color:var(--brass);min-width:100px;display:inline-block;}
+form{background:var(--panel);padding:44px;}
+form label{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px;}
+.field{margin-bottom:20px;}
+form input,form select,form textarea{width:100%;background:transparent;border:1px solid var(--line);color:var(--paper);padding:14px 16px;font-family:'Inter';font-size:14px;}
+form button{width:100%;background:var(--brass);color:var(--bg);border:none;padding:16px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-top:8px;cursor:pointer;font-size:13px;transition:.3s;}
+form button:hover{background:#dcc794;}
+
+footer{background:var(--bg);border-top:1px solid var(--line);padding:50px 0;text-align:center;font-size:13px;color:var(--muted);}
+footer .flogo{font-family:'Libre Baskerville',serif;color:var(--paper);font-size:20px;margin-bottom:10px;}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.show{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .navlinks{display:none;}
+  .burger{display:flex;}
+  .areas-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-grid img{height:340px;}
+  .contact-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap">
+    <nav>
+      <div class="logo">Almeida <b>&</b> Duarte</div>
+      <div class="navlinks">
+        <a href="#areas">Áreas de atuação</a>
+        <a href="#sobre">Escritório</a>
+        <a href="#equipe">Sócios</a>
+        <a href="#contato" class="navcta">Fale conosco</a>
+      </div>
+      <div class="burger"><span></span><span></span><span></span></div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bgimg"></div>
+  <div class="wrap hero-content">
+    <div class="eyebrow">Advocacia empresarial & contenciosa</div>
+    <h1>Defendemos interesses complexos com <i>precisão</i> estratégica.</h1>
+    <p>Há três décadas orientando empresas e famílias em decisões jurídicas de alto risco, com discrição, rigor técnico e resultados mensuráveis.</p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn-primary">Agendar consulta</a>
+      <a href="#areas" class="btn-ghost">Áreas de atuação</a>
+    </div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="ticker">
+    <span>R$ 2,1 bi em disputas societárias conduzidas</span>
+    <span>+ 480 processos arbitrais finalizados</span>
+    <span>32 anos de atuação contínua</span>
+    <span>96% de êxito em contencioso cível</span>
+    <span>R$ 2,1 bi em disputas societárias conduzidas</span>
+    <span>+ 480 processos arbitrais finalizados</span>
+    <span>32 anos de atuação contínua</span>
+    <span>96% de êxito em contencioso cível</span>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Áreas de atuação</div>
+      <h2>Aconselhamento jurídico onde a complexidade exige experiência.</h2>
+      <p>Atuação integrada entre as práticas para atender demandas que atravessam múltiplas frentes do direito.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-item reveal"><div class="rn">Prática 01</div><h3>Direito Empresarial</h3><p>Fusões, aquisições, reestruturações societárias e governança corporativa.</p></div>
+      <div class="area-item reveal"><div class="rn">Prática 02</div><h3>Contencioso Cível</h3><p>Condução de disputas de alto valor em todas as instâncias judiciais.</p></div>
+      <div class="area-item reveal"><div class="rn">Prática 03</div><h3>Direito Tributário</h3><p>Planejamento fiscal e defesa em autuações e execuções fiscais.</p></div>
+      <div class="area-item reveal"><div class="rn">Prática 04</div><h3>Direito de Família</h3><p>Sucessões, planejamento patrimonial e dissoluções societárias familiares.</p></div>
+      <div class="area-item reveal"><div class="rn">Prática 05</div><h3>Arbitragem</h3><p>Representação em câmaras arbitrais nacionais e internacionais.</p></div>
+      <div class="area-item reveal"><div class="rn">Prática 06</div><h3>Compliance</h3><p>Estruturação de programas de integridade e investigações internas.</p></div>
+    </div>
+    <img class="areas-banner reveal" src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1600&q=75" alt="Reunião de sócios do escritório">
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="eyebrow">O escritório</div>
+        <h2>Tradição jurídica, visão contemporânea.</h2>
+        <p>Fundado em 1994, o escritório Almeida & Duarte construiu sua reputação em casos que exigiam não apenas conhecimento técnico, mas também sensibilidade estratégica para negociações delicadas.</p>
+        <p>Hoje reunimos mais de 40 advogados especializados, atendendo clientes corporativos e particulares em todo o território nacional.</p>
+        <div class="num-row">
+          <div><div class="n">1994</div><div class="l">ano de fundação</div></div>
+          <div><div class="n">40+</div><div class="l">advogados especializados</div></div>
+          <div><div class="n">7</div><div class="l">áreas de prática</div></div>
+        </div>
+      </div>
+      <img class="reveal" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" alt="Biblioteca jurídica do escritório">
+    </div>
+  </div>
+</section>
+
+<section id="equipe">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Sócios</div>
+      <h2>Liderança que assina cada caso pessoalmente.</h2>
+    </div>
+    <div class="team-track" id="teamTrack">
+      <div class="partner-card"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" alt="Dr. Eduardo Almeida"><h3>Eduardo Almeida</h3><div class="role">Sócio fundador · Empresarial</div></div>
+      <div class="partner-card"><img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&w=500&q=80" alt="Dra. Clarice Duarte"><h3>Clarice Duarte</h3><div class="role">Sócia fundadora · Contencioso</div></div>
+      <div class="partner-card"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80" alt="Dr. Henrique Salles"><h3>Henrique Salles</h3><div class="role">Sócio · Tributário</div></div>
+      <div class="partner-card"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80" alt="Dra. Isabel Rocha"><h3>Isabel Rocha</h3><div class="role">Sócia · Arbitragem</div></div>
+    </div>
+    <div class="carousel-nav">
+      <button onclick="scrollTeam(-1)">&larr;</button>
+      <button onclick="scrollTeam(1)">&rarr;</button>
+    </div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="wrap t-wrap">
+    <div class="section-head reveal" style="margin:0 auto 40px;text-align:center;"><div class="eyebrow" style="justify-content:center;">Clientes</div><h2>Resultados que falam por si.</h2></div>
+    <div class="t-slide active"><p>"Conduziram nossa disputa societária com uma estratégia que ninguém mais havia considerado. Resultado excepcional."</p><div class="who">CEO, grupo industrial</div></div>
+    <div class="t-slide"><p>"Discrição e competência técnica em um nível raramente encontrado no mercado jurídico nacional."</p><div class="who">Diretora Jurídica, multinacional</div></div>
+    <div class="t-slide"><p>"Resolveram em meses uma questão sucessória que se arrastava há anos na família."</p><div class="who">Cliente particular</div></div>
+    <div class="dots" id="tdots"></div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Fale conosco</div>
+      <h2>Uma consulta inicial começa com uma conversa confidencial.</h2>
+      <p>Nossa equipe avalia o caso e direciona ao sócio responsável pela área mais adequada.</p>
+      <div class="info-row"><b>Endereço</b> Av. Brigadeiro Faria Lima, 3477, 14º andar — São Paulo</div>
+      <div class="info-row"><b>Horário</b> Seg a Sex — 09h às 19h</div>
+      <div class="info-row"><b>Contato</b> (11) 3078-9900 · contato@almeidaduarte.adv.br</div>
+    </div>
+    <form onsubmit="event.preventDefault(); alert('Solicitação enviada com confidencialidade. Retornaremos em breve.');">
+      <div class="field"><label>Nome completo</label><input type="text" required></div>
+      <div class="field"><label>Empresa (se aplicável)</label><input type="text"></div>
+      <div class="field"><label>Área de interesse</label>
+        <select><option>Direito Empresarial</option><option>Contencioso Cível</option><option>Tributário</option><option>Família e Sucessões</option><option>Arbitragem</option><option>Compliance</option></select>
+      </div>
+      <div class="field"><label>Descrição do caso</label><textarea rows="3"></textarea></div>
+      <button type="submit">Solicitar consulta</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="flogo">Almeida & Duarte Advogados</div>
+    <p>© 2026 Almeida & Duarte Advogados Associados. OAB/SP 33.481.</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>40);});
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');}),{threshold:.15});
+reveals.forEach(r=>io.observe(r));
+function scrollTeam(dir){document.getElementById('teamTrack').scrollBy({left:dir*304,behavior:'smooth'});}
+
+const slides=document.querySelectorAll('.t-slide');
+const tdots=document.getElementById('tdots');
+let cur=0;
+slides.forEach((s,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>showSlide(i);tdots.appendChild(d);});
+function showSlide(i){slides[cur].classList.remove('active');tdots.children[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');tdots.children[cur].classList.add('active');}
+setInterval(()=>showSlide((cur+1)%slides.length),5000);
+</script>
+</body>
+</html>
